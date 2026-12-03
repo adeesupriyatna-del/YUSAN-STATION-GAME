@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b5cff">
+<meta name="theme-color" content="#2f5bff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Toko PS">
@@ -15,22 +15,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3f5f9;--card:#fff;--ink:#141a26;--muted:#6b7385;--line:#e3e7ef;
-  --pri:#0b5cff;--pri-ink:#fff;--pri-soft:#e7efff;
+  --bg:#eef1fb;--card:#fff;--ink:#141a26;--muted:#646d82;--line:#e1e5f0;
+  --pri:#2f5bff;--pri-ink:#fff;--pri-soft:#e6ebff;
+  --grad:linear-gradient(135deg,#2f5bff 0%,#7b3cff 55%,#e83e8c 100%);
+  --grad2:linear-gradient(135deg,#0ea5e9,#2f5bff);
   --ok:#0f9d58;--ok-soft:#e3f5ec;--warn:#d97706;--warn-soft:#fdf2e1;--bad:#dc2626;--bad-soft:#fde8e8;
   --r:14px;--shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.05);
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#0d111a;--card:#161c28;--ink:#eef1f7;--muted:#9aa3b5;--line:#262e3e;
+  --bg:#0b0f1c;--card:#151b2b;--ink:#eef1f7;--muted:#9aa3b5;--line:#252d42;
   --pri:#4c8dff;--pri-soft:#18264a;--ok-soft:#10301f;--warn-soft:#3a2a0e;--bad-soft:#3b1515;
   --shadow:none;}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:15px;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
-header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 10px;display:flex;align-items:center;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--grad);color:#fff;padding:14px 16px 14px;display:flex;align-items:center;gap:10px;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(80,50,200,.25);margin-bottom:14px!important}
 header h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.2px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header .logo{width:34px;height:34px;border-radius:10px;background:var(--pri);display:grid;place-items:center;color:#fff;flex:none}
-.iconbtn{border:0;background:var(--card);width:38px;height:38px;border-radius:10px;box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer}
+header .logo{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.2);display:grid;place-items:center;color:#fff;flex:none}
+.iconbtn{border:0;background:rgba(255,255,255,.2);color:#fff;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;cursor:pointer}
 main{padding:0 14px 110px;max-width:480px;margin:0 auto}
 header{max-width:480px;margin:0 auto}
 button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -38,17 +40,19 @@ body{overscroll-behavior-y:contain}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
 nav .in{display:flex;width:100%;max-width:480px}
 nav button{flex:1;border:0;background:none;padding:10px 2px 12px;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer}
-nav button.on{color:var(--pri)}
+nav button.on{color:#fff}
+nav button.on svg{background:var(--grad);border-radius:12px;padding:4px 14px;width:52px;height:30px;box-shadow:0 3px 10px rgba(90,60,255,.35)}
+nav button.on span{color:var(--pri);font-weight:800}
 nav svg{width:22px;height:22px}
 .banner{border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px;background:var(--warn-soft);color:var(--warn);font-weight:600}
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.card{background:var(--card);border-radius:16px;box-shadow:0 2px 10px rgba(40,40,120,.07);padding:14px;margin-bottom:12px;border:1px solid var(--line)}
 .row{display:flex;gap:10px;align-items:center}
 .grow{flex:1;min-width:0}
 .muted{color:var(--muted)}.small{font-size:12.5px}
 .h2{font-size:16px;font-weight:800;margin:4px 0 10px}
 .btn{border:0;border-radius:12px;padding:13px 14px;min-height:46px;font-weight:700;cursor:pointer;background:var(--pri-soft);color:var(--pri)}
-.btn.pri{background:var(--pri);color:var(--pri-ink)}
-.btn.ok{background:var(--ok);color:#fff}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(90,60,255,.25)}
+.btn.ok{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 12px rgba(16,185,129,.25)}
 .btn.bad{background:var(--bad-soft);color:var(--bad)}
 .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
 .btn.block{width:100%}.btn.sm{padding:9px 12px;font-size:13.5px;border-radius:10px;min-height:40px}
@@ -58,11 +62,23 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--pri)}
 label.l{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 5px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.on{background:var(--cc,var(--grad));color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(80,60,200,.22)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.prod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:92px}
+.prod{background:var(--card);border:0;border-radius:16px;padding:0;overflow:hidden;text-align:left;cursor:pointer;display:flex;flex-direction:column;min-height:92px;box-shadow:0 2px 10px rgba(40,40,120,.10)}
+.prod .pi{padding:9px 11px 11px;display:flex;flex-direction:column;gap:3px;flex:1}
+.cover{position:relative;width:100%;aspect-ratio:3/4;max-height:170px;display:grid;place-items:center;color:#fff;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .ini{font-size:30px;font-weight:800;letter-spacing:-1px;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.cover .tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.45);color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;backdrop-filter:blur(4px)}
+.cover .st{position:absolute;right:8px;top:8px;background:#fff;color:#111;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px}
+.cover .st.lo{background:#f59e0b;color:#fff}.cover .st.no{background:#ef4444;color:#fff}
+.cover .inc{position:absolute;right:8px;bottom:8px;background:var(--grad);color:#fff;font-size:12px;font-weight:800;min-width:26px;height:26px;border-radius:99px;display:grid;place-items:center;padding:0 7px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.thumb{width:46px;height:58px;border-radius:10px;flex:none;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.photo-pick{display:flex;gap:12px;align-items:center;margin-top:4px}
+.photo-pick .cover{width:96px;border-radius:12px;flex:none}
 .prod b{font-size:14px;line-height:1.25}
-.prod .p{font-weight:800;color:var(--pri);margin-top:auto}
+.prod .p{font-weight:800;font-size:16px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:auto}
 .prod:disabled{opacity:.45}
 .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--pri-soft);color:var(--pri)}
 .badge.ok{background:var(--ok-soft);color:var(--ok)}.badge.warn{background:var(--warn-soft);color:var(--warn)}.badge.bad{background:var(--bad-soft);color:var(--bad)}.badge.gray{background:var(--bg);color:var(--muted)}
@@ -71,19 +87,21 @@ label.l{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin
 .qty{display:flex;align-items:center;gap:6px}
 .qty button{width:38px;height:38px;font-size:18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:800;cursor:pointer}
 .total{font-size:24px;font-weight:800;letter-spacing:-.4px}
-.cartbar{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:4;max-width:456px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.cartbar{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:4;max-width:456px;margin:0 auto;background:var(--grad);color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .cartbar b{font-size:17px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
+.stat[style*="border:0"]:before{display:none}
 .stat .k{font-size:12px;color:var(--muted);font-weight:700}
 .stat .v{font-size:19px;font-weight:800;margin-top:3px;letter-spacing:-.3px}
 .unit{border-radius:var(--r);border:1px solid var(--line);background:var(--card);padding:14px;box-shadow:var(--shadow)}
-.unit.run{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
-.unit.over{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset}
+.unit.run{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#10b981,#0ea5e9) border-box;border:2px solid transparent}
+.unit.over{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ef4444,#f97316) border-box;border:2px solid transparent}
 .clock{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px;margin:6px 0 2px}
 .ugrid{display:grid;grid-template-columns:1fr;gap:12px}
 .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:99px}
 .modal-bg{position:fixed;inset:0;background:rgba(5,10,20,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .modal{background:var(--card);width:100%;max-width:480px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 .modal:before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
@@ -129,18 +147,46 @@ const dateField = (id, val) => `<input class="f" type="date" id="${id}" value="$
 const fmtNum = v => { const n = String(v??"").replace(/\D/g,""); return n ? Number(n).toLocaleString("id-ID") : ""; };
 const margin = p => { const m=(p.price||0)-(p.cost||0); return { m, pct: p.price ? Math.round(m/p.price*100) : 0 }; };
 const marginTxt = p => { if(!p.cost) return `<span class="muted">modal belum diisi</span>`; const {m,pct}=margin(p); return `<span style="color:${m<0?"var(--bad)":"var(--ok)"};font-weight:700">untung ${rp(m)} (${pct}%)</span>`; };
+const CAT_GRAD = {
+  "Konsol":"linear-gradient(135deg,#2563eb,#7c3aed)", "Game":"linear-gradient(135deg,#db2777,#f97316)",
+  "Aksesori":"linear-gradient(135deg,#059669,#06b6d4)", "Makanan/Minuman":"linear-gradient(135deg,#f59e0b,#ef4444)",
+  "Lainnya":"linear-gradient(135deg,#475569,#0ea5e9)" };
+const catGrad = c => CAT_GRAD[c] || CAT_GRAD.Lainnya;
+const initials = n => String(n||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const photoOf = id => S.photos[id] && S.photos[id].img;
+function coverHTML(p, extra=""){
+  const img = p.id && photoOf(p.id);
+  return `<div class="cover" style="background:${catGrad(p.cat)}">${img?`<img src="${img}" alt="">`:`<span class="ini">${esc(initials(p.name))}</span>`}${extra}</div>`;
+}
+function thumbHTML(p){
+  const img = photoOf(p.id);
+  return `<div class="thumb" style="background:${catGrad(p.cat)}">${img?`<img src="${img}" alt="">`:esc(initials(p.name))}</div>`;
+}
+async function makeCover(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; });
+    for(const [w,q] of [[300,.75],[270,.65],[240,.6],[210,.55],[180,.5]]){
+      const h = Math.round(w*4/3), c = document.createElement("canvas"); c.width=w; c.height=h;
+      const r = Math.max(w/im.width, h/im.height), dw = im.width*r, dh = im.height*r;
+      c.getContext("2d").drawImage(im, (w-dw)/2, (h-dh)/2, dw, dh);
+      const d = c.toDataURL("image/jpeg", q); if(d.length < 44000) return d;
+    }
+    throw new Error("Foto terlalu besar");
+  } finally { URL.revokeObjectURL(url); }
+}
 const CATS = ["Konsol","Game","Aksesori","Makanan/Minuman","Lainnya"];
 const SVC_STATUS = ["Masuk","Dikerjakan","Selesai","Diambil"];
 const SVC_BADGE = {Masuk:"gray",Dikerjakan:"warn",Selesai:"ok",Diambil:""};
 
 /* ============ store (online db, fallback memory) ============ */
-const S = { products:{}, sales:{}, units:{}, services:{}, purchases:{}, expenses:{}, settings:{ name:"Toko PS", rounding:500 } };
+const S = { products:{}, sales:{}, units:{}, services:{}, purchases:{}, expenses:{}, photos:{}, settings:{ name:"Toko PS", rounding:500 } };
 /* Server = API Google Apps Script (doPost) + Google Sheets.
    Link API (/exec) dan PIN disimpan di HP ini. */
 let API = "", PIN = "";
 try { API = localStorage.getItem("tokops_api") || ""; PIN = localStorage.getItem("tokops_pin") || ""; } catch(e){}
 let online = false, loaded = false, loadNote = "", version = null, queue = [], flushing = false, needReload = false, pollTimer = null;
-const COLS = ["products","sales","units","services","purchases","expenses"];
+const COLS = ["products","sales","units","services","purchases","expenses","photos"];
 async function api(fn, extra){
   const r = await fetch(API, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ pin:PIN, fn, ...(extra||{}) }) });
   let j; try { j = await r.json(); } catch(e){ throw new Error("Link API tidak valid atau aksesnya belum \"Siapa saja\""); }
@@ -258,15 +304,15 @@ function viewKasir(){
     <button class="btn sm" data-act="manualItem" style="padding:11px 12px">+ Manual</button>
   </div>
   <select class="f" id="kasirSort" style="margin-bottom:10px">${Object.entries(SORTS).map(([k,o])=>`<option value="${k}" ${kasirSort===k?"selected":""}>Urutkan: ${o.l}</option>`).join("")}</select>
-  <div class="chips">${["Semua",...CATS].map(c=>`<button class="chip ${kasirCat===c?"on":""}" data-act="kasirCat" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  <div class="chips">${["Semua",...CATS].map(c=>`<button class="chip ${kasirCat===c?"on":""}" style="--cc:${c==="Semua"?"var(--grad)":catGrad(c)}" data-act="kasirCat" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>
   ${prods.length ? `<div class="grid">${prods.map(p=>{ const left=(p.stock||0)-inCart(p.id); return `
     <button class="prod" data-act="addCart" data-id="${p.id}" ${left<=0?"disabled":""}>
-      <span class="small muted">${esc(p.cat)}</span><b>${esc(p.name)}</b>
-      <span class="small ${left<=(p.min||0)?"":"muted"}" style="${left<=(p.min||0)?"color:var(--warn);font-weight:700":""}">Stok ${left}${inCart(p.id)?` · ${inCart(p.id)} di keranjang`:""}</span>
-      <span class="p">${rp(p.price)}</span>${p.cost?`<span style="font-size:11px;line-height:1.35"><span class="muted">modal ${rp(p.cost)}</span><br><span style="color:${margin(p).m<0?"var(--bad)":"var(--ok)"};font-weight:700">untung ${rp(margin(p).m)} (${margin(p).pct}%)</span></span>`:`<span class="muted" style="font-size:11px">modal belum diisi</span>`}
+      ${coverHTML(p, `<span class="tag">${esc(p.cat)}</span><span class="st ${left<=0?"no":left<=(p.min||0)?"lo":""}">${left<=0?"Habis":"Stok "+left}</span>${inCart(p.id)?`<span class="inc">${inCart(p.id)}</span>`:""}`)}
+      <span class="pi"><b>${esc(p.name)}</b>
+      <span class="p">${rp(p.price)}</span>${p.cost?`<span style="font-size:11px;line-height:1.35"><span class="muted">modal ${rp(p.cost)}</span><br><span style="color:${margin(p).m<0?"var(--bad)":"var(--ok)"};font-weight:700">untung ${rp(margin(p).m)} (${margin(p).pct}%)</span></span>`:`<span class="muted" style="font-size:11px">modal belum diisi</span>`}</span>
     </button>`;}).join("")}</div>`
     : `<div class="card empty">${Object.keys(S.products).length ? "Barang tidak ditemukan." : `Belum ada barang. Tambahkan dulu di menu <b>Stok</b>.<br><br><button class="btn pri" data-act="goto" data-v="stok">Tambah barang</button>`}</div>`}
-  ${count ? `<div class="cartbar" data-act="openCart"><span class="badge" style="background:var(--pri);color:#fff">${count}</span><span class="grow">Keranjang</span><b>${rp(total)}</b><span>›</span></div>` : ""}`;
+  ${count ? `<div class="cartbar" data-act="openCart"><span class="badge" style="background:#fff;color:var(--pri)">${count}</span><span class="grow">Keranjang</span><b>${rp(total)}</b><span>›</span></div>` : ""}`;
 }
 function addToCart(p){
   const c = cart.find(x=>x.pid===p.id);
@@ -470,15 +516,20 @@ function viewStok(){
   const value = all.reduce((s,p)=>s+(p.stock||0)*(p.cost||0),0);
   return `<div class="row" style="margin-bottom:10px"><div class="grow"><div class="h2" style="margin:0">Stok barang</div><div class="small muted">${all.length} barang · nilai modal ${rp(value)}</div></div><button class="btn pri sm" data-act="editProd">+ Barang</button></div>
   <div class="row" style="margin-bottom:10px"><input class="f grow" id="stokQ" placeholder="Cari barang…" value="${esc(stokQ)}"><select class="f" id="stokSort" style="width:auto;flex:none;max-width:46%">${Object.entries(SORTS).map(([k,o])=>`<option value="${k}" ${stokSort===k?"selected":""}>${o.l}</option>`).join("")}</select></div>
-  <div class="chips">${["Semua",...CATS,"Menipis"].map(c=>`<button class="chip ${stokCat===c?"on":""}" data-act="stokCat" data-v="${esc(c)}">${esc(c)}${c==="Menipis"&&low?` (${low})`:""}</button>`).join("")}</div>
+  <div class="chips">${["Semua",...CATS,"Menipis"].map(c=>`<button class="chip ${stokCat===c?"on":""}" style="--cc:${c==="Semua"?"var(--grad)":c==="Menipis"?"linear-gradient(135deg,#f59e0b,#ef4444)":catGrad(c)}" data-act="stokCat" data-v="${esc(c)}">${esc(c)}${c==="Menipis"&&low?` (${low})`:""}</button>`).join("")}</div>
   ${list.length ? `<div class="card list" style="padding:4px 14px">${list.map(p=>{ const lo=(p.stock||0)<=(p.min||0); return `<div class="it" data-act="editProd" data-id="${p.id}" style="cursor:pointer">
-    <div class="grow"><b>${esc(p.name)}</b><div class="small muted">${esc(p.cat)} · jual ${rp(p.price)} · modal ${rp(p.cost)}</div><div class="small" style="font-size:11.5px">${marginTxt(p)}</div></div>
+    ${thumbHTML(p)}<div class="grow"><b>${esc(p.name)}</b><div class="small muted">${esc(p.cat)} · jual ${rp(p.price)} · modal ${rp(p.cost)}</div><div class="small" style="font-size:11.5px">${marginTxt(p)}</div></div>
     <span class="badge ${p.stock<=0?"bad":lo?"warn":"ok"}">${p.stock<=0?"Habis":"Stok "+p.stock}</span></div>`;}).join("")}</div>`
    : `<div class="card empty">${all.length?"Tidak ada barang yang cocok.":"Belum ada barang. Tambahkan konsol, game, atau aksesori yang Anda jual."}</div>`}`;
 }
 function editProd(id){
   const p = id ? S.products[id] : { name:"", cat:"Game", price:"", cost:"", stock:"", min:1 };
   modal(() => `<h3>${id?"Ubah":"Tambah"} barang</h3>
+    <label class="l">Foto / cover (opsional)</label>
+    <div class="photo-pick"><div id="pPhotoPrev">${coverHTML({...p, id})}</div>
+      <div class="grow"><label class="btn sm block" style="display:block;text-align:center">📷 Pilih foto<input type="file" accept="image/*" id="pPhoto" hidden></label>
+      ${id&&photoOf(id)?`<button class="btn ghost sm block" style="margin-top:8px" data-act="rmPhoto">Hapus foto</button>`:""}
+      <p class="small muted" style="margin:6px 0 0">Foto kotak/kaset dari kamera atau galeri. Otomatis dikecilkan.</p></div></div>
     <label class="l">Nama barang</label><input class="f" id="pName" value="${esc(p.name)}" placeholder="mis. Stik PS4 Original">
     <label class="l">Kategori</label><select class="f" id="pCat">${CATS.map(c=>`<option ${p.cat===c?"selected":""}>${c}</option>`).join("")}</select>
     <div class="row"><div class="grow"><label class="l">Harga jual</label><input class="f" id="pPrice" inputmode="numeric" data-money value="${fmtNum(p.price)}"></div><div class="grow"><label class="l">Harga modal</label><input class="f" id="pCost" inputmode="numeric" data-money value="${fmtNum(p.cost)}"></div></div>
@@ -558,7 +609,7 @@ function viewTahun(){
   const mx = Math.max(1,...rows.map(x=>Math.abs(x.r.bersih)));
   const shortM = m => m.slice(0,3);
   return `<div class="stats">
-    <div class="stat" style="grid-column:span 2;background:${tot.bersih<0?"var(--bad)":"var(--ok)"};color:#fff;border:0"><div class="k" style="color:rgba(255,255,255,.85)">Laba bersih ${repYear}</div><div class="v" style="font-size:26px">${rp(tot.bersih)}</div><div class="small" style="opacity:.85">Omzet ${rp(tot.omzet)} · ${tot.count} transaksi</div></div>
+    <div class="stat" style="grid-column:span 2;background:${tot.bersih<0?"linear-gradient(135deg,#ef4444,#f97316)":"linear-gradient(135deg,#10b981,#0ea5e9)"};color:#fff;border:0"><div class="k" style="color:rgba(255,255,255,.85)">Laba bersih ${repYear}</div><div class="v" style="font-size:26px">${rp(tot.bersih)}</div><div class="small" style="opacity:.85">Omzet ${rp(tot.omzet)} · ${tot.count} transaksi</div></div>
   </div>
   <div class="card"><div class="h2">Laba bersih per bulan</div>
     <div style="display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line)">${rows.map(x=>`<div data-act="goMonth" data-v="${x.i}" style="flex:1;cursor:pointer;height:${x.r.bersih? Math.max(3,Math.abs(x.r.bersih)/mx*100):0}%;background:${x.r.bersih<0?"var(--bad)":"var(--ok)"};border-radius:4px 4px 0 0"></div>`).join("")}</div>
@@ -592,7 +643,7 @@ function viewPeriode(){
   const buys = Object.values(S.purchases).filter(x=>inRange(x,a,b)).sort((x,y)=>y.t-x.t);
   const exps = Object.values(S.expenses).filter(x=>inRange(x,a,b)).sort((x,y)=>y.t-x.t);
   return `<div class="stats">
-    <div class="stat" style="grid-column:span 2;background:${r.bersih<0?"var(--bad)":"var(--ok)"};color:#fff;border:0"><div class="k" style="color:rgba(255,255,255,.85)">Laba bersih ${label}</div><div class="v" style="font-size:26px">${rp(r.bersih)}</div><div class="small" style="opacity:.9">Omzet ${rp(r.omzet)} · ${r.count} transaksi</div></div>
+    <div class="stat" style="grid-column:span 2;background:${r.bersih<0?"linear-gradient(135deg,#ef4444,#f97316)":"linear-gradient(135deg,#10b981,#0ea5e9)"};color:#fff;border:0"><div class="k" style="color:rgba(255,255,255,.85)">Laba bersih ${label}</div><div class="v" style="font-size:26px">${rp(r.bersih)}</div><div class="small" style="opacity:.9">Omzet ${rp(r.omzet)} · ${r.count} transaksi</div></div>
     <div class="stat"><div class="k">Modal terjual</div><div class="v">${rp(r.hpp)}</div></div>
     <div class="stat"><div class="k">Pengeluaran</div><div class="v">${rp(r.exp)}</div></div>
   </div>
@@ -654,7 +705,12 @@ function confirmBox(msg, okLabel, onOk){
 }
 
 /* ============ actions ============ */
-document.addEventListener("change", e => {
+document.addEventListener("change", async e => {
+  if(e.target.id==="pPhoto" && e.target.files && e.target.files[0]){
+    const m = modalOpen; try { const d = await makeCover(e.target.files[0]); if(m && modalOpen===m){ m.photo = d; $("#pPhotoPrev").innerHTML = `<div class="cover"><img src="${d}" alt=""></div>`; } }
+    catch(err){ toast("Foto tidak bisa dipakai, coba foto lain"); }
+    e.target.value = ""; return;
+  }
   if(e.target.id==="kasirSort"){ kasirSort=e.target.value; try{localStorage.setItem("ps_kasirsort",kasirSort);}catch(_){} render(); }
   if(e.target.id==="stokSort"){ stokSort=e.target.value; try{localStorage.setItem("ps_stoksort",stokSort);}catch(_){} render(); }
   if(e.target.id==="repMonth"){ repMonth=+e.target.value; render(); }
@@ -741,7 +797,8 @@ async function onAct(e){
     case "saveProd": { const n=$("#pName").value.trim(), pr=num($("#pPrice").value); if(!n||pr<=0) return toast("Isi nama dan harga jual");
       const data = { name:n, cat:$("#pCat").value, price:pr, cost:num($("#pCost").value), stock:num($("#pStock").value), min:num($("#pMin").value) };
       const pd = !id && $("#pDate") ? dateToT($("#pDate").value) : null;
-      const pid = id||uid(); closeModal(); put("products", pid, data);
+      const pid = id||uid(), ph = modalOpen && modalOpen.photo; closeModal(); put("products", pid, data);
+      if(ph === null) del("photos", pid); else if(ph) put("photos", pid, { name:n, img:ph });
       if(pd && data.stock>0) put("purchases", uid(), { t:pd, pid, name:n, qty:data.stock, cost:data.cost, total:data.stock*data.cost, note:"Stok awal" });
       toast("Barang disimpan"); break; }
     case "buyForm": buyForm(id); break;
@@ -758,7 +815,8 @@ async function onAct(e){
     case "saveExp": { const n=$("#eName").value.trim(), amt=num($("#eAmt").value); if(!n||amt<=0) return toast("Isi keterangan dan jumlah");
       const t=dateToT($("#eDate").value); closeModal(); put("expenses", uid(), { t, name:n, amount:amt }); toast("Pengeluaran disimpan"); break; }
     case "delExp": { const e=S.expenses[id]; confirmBox(`Hapus pengeluaran <b>${esc(e.name)}</b> (${rp(e.amount)})?`, "Hapus", ()=>del("expenses", id)); break; }
-    case "delProd": confirmBox(`Hapus <b>${esc(S.products[id].name)}</b> dari daftar stok?`, "Hapus", ()=>{ cart=cart.filter(c=>c.pid!==id); del("products",id); }); break;
+    case "delProd": confirmBox(`Hapus <b>${esc(S.products[id].name)}</b> dari daftar stok?`, "Hapus", ()=>{ cart=cart.filter(c=>c.pid!==id); del("products",id); if(S.photos[id]) del("photos",id); }); break;
+    case "rmPhoto": modalOpen.photo = null; $("#pPhotoPrev").innerHTML = coverHTML({ name:$("#pName").value, cat:$("#pCat").value }); b.remove(); break;
     // laporan
     case "repMode": repMode=v; if(v==="bulan"&&repYear===new Date().getFullYear()&&repMonth>new Date().getMonth()) repMonth=new Date().getMonth(); render(); break;
     case "repShift": { const d=new Date(repYear, repMonth+(+v), 1); repYear=d.getFullYear(); repMonth=d.getMonth(); render(); break; }
